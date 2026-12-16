@@ -1,21 +1,19 @@
-# Northwest Registered Agent for Claude Code
+# Northwest Registered Agent for Grok
 
-Form and manage your business from Claude Code through your [Northwest Registered Agent](https://www.northwestregisteredagent.com) account: business formation, registered agent service, annual reports and other state filings, compliance deadlines, documents and mail, plus a business domain, email, and phone number.
+Form and manage your business from Grok through your [Northwest Registered Agent](https://www.northwestregisteredagent.com) account: business formation, registered agent service, annual reports and other state filings, compliance deadlines, documents and mail, plus a business domain, email, and phone number.
 
 ## Install
 
-In Claude Code:
+From a terminal:
 
 ```
-/plugin marketplace add Northwest-Registered-Agent/nwra-claude-plugin
-/plugin install nwra@nwra-plugins
+grok plugin marketplace add Northwest-Registered-Agent/nwra-grok-plugin
+grok plugin install nwra --trust
 ```
-
-If the install fails with an "invalid manifest" error, update Claude Code (`claude update`) and try again.
 
 ## Setup
 
-After installing, run `/mcp`, select `plugin:nwra:nwra`, and sign in with your Northwest account in the browser window that opens.
+After installing, run `/mcps` to open the MCP Servers tab, select the `nwra` server, and sign in with your Northwest account in the browser window that opens.
 
 ## Usage
 
@@ -28,7 +26,7 @@ Ask in plain language, for example "when is my Oregon annual report due?" or "se
 | `/nwra:filings [company]` | Upcoming and overdue state filings and compliance deadlines |
 | `/nwra:setup-identity [company or domain]` | Set up a business domain, email, and phone number |
 
-Claude always shows you a summary, including any cost, and waits for your confirmation before submitting a filing, placing an order, or changing live settings such as DNS.
+Grok always shows you a summary, including any cost, and waits for your confirmation before submitting a filing, placing an order, or changing live settings such as DNS.
 
 ## Privacy
 

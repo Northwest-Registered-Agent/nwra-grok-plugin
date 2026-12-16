@@ -20,27 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      # TODO: add `grok plugin validate` steps once there is a documented way
+      # to install the Grok CLI in CI.
 
-      # Unpinned on purpose: newer releases add the plugin directory's latest
-      # submission checks, and those are what we want CI to enforce.
-      - name: Install Claude Code CLI
-        run: |
-          npm install -g @anthropic-ai/claude-code
-          claude --version
-
-      - name: Validate marketplace manifest
-        run: claude plugin validate . --strict
-
-      - name: Run plugin directory submission checks
+      - name: Check manifests are valid JSON
         run: |
           status=0
-          for dir in plugins/*/; do
-            echo "::group::${dir}"
-            claude plugin validate "$dir" --profile directory --strict || status=1
-            echo "::endgroup::"
+          for f in .grok-plugin/marketplace.json plugins/*/.grok-plugin/plugin.json plugins/*/.mcp.json; do
+            [ -f "$f" ] || continue
+            jq empty "$f" || { echo "::error::$f is not valid JSON"; status=1; }
           done
           exit $status
 
@@ -48,7 +36,14 @@ jobs:
         run: |
           status=0
           for dir in plugins/*/; do
-            claude plugin tag "$dir" --dry-run --force || status=1
+            dir=${dir%/}
+            name=$(jq -r '.name' "$dir/.grok-plugin/plugin.json")
+            plugin_version=$(jq -r '.version' "$dir/.grok-plugin/plugin.json")
+            market_version=$(jq -r --arg n "$name" '.plugins[] | select(.name == $n) | .version' .grok-plugin/marketplace.json)
+            if [ "$plugin_version" != "$market_version" ]; then
+              echo "::error::$name: plugin.json version '$plugin_version' != marketplace.json version '$market_version'"
+              status=1
+            fi
           done
           exit $status
 

@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Repo checks from the Claude plugin directory pre-submission checklist
-# (https://claude.com/docs/plugins/pre-submission-checklist) that
-# `claude plugin validate --profile directory` may not cover. Checks
-# committed files only (git ls-files), since that is what gets submitted.
+# Repo hygiene checks for plugin submission that `grok plugin validate`
+# may not cover. Checks committed files only (git ls-files), since that is what gets submitted.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -43,7 +41,7 @@ fi
 
 for dir in plugins/*/; do
   dir=${dir%/}
-  manifest="$dir/.claude-plugin/plugin.json"
+  manifest="$dir/.grok-plugin/plugin.json"
   echo "Checking $dir"
 
   count=$(git ls-files "$dir" | wc -l | tr -d ' ')
